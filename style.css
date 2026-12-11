@@ -94,13 +94,14 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
 .nav.scrolled{border-bottom-color:var(--border)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 32px}
 .logo{font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.2;letter-spacing:.02em}
+.nav .logo{display:inline-flex;align-items:center;min-height:44px}
 .logo .dot{color:var(--blue)}
 .logo-caret{color:var(--cyan);animation:blink 1.1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
 .navlinks{display:flex;gap:30px;font-size:14px}
-.navlinks a{color:var(--muted);position:relative;padding:4px 0;transition:color .2s}
+.navlinks a{color:var(--muted);position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 2px;transition:color .2s}
 .navlinks a::after{
-  content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--grad);
+  content:'';position:absolute;left:0;bottom:10px;height:1px;width:0;background:var(--grad);
   transition:width .25s ease;
 }
 .navlinks a:hover,.navlinks a.active{color:var(--text)}
@@ -118,7 +119,7 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
 .btn-ghost:hover{border-color:var(--blue);transform:translateY(-2px)}
 .btn-sm{padding:9px 18px;font-size:13px}
 
-.hamburger{display:none;background:none;border:0;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamburger{display:none;background:none;border:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;width:44px;height:44px;padding:0;margin-right:-11px}
 .hamburger span{width:22px;height:2px;background:var(--text);display:block}
 .mobile-menu{
   display:none;flex-direction:column;position:sticky;top:64px;z-index:99;
@@ -219,7 +220,7 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
 .project-body h3{font-family:var(--font-display);font-size:19px;margin:0}
 .project-body p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0}
 .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.tag{font-size:11.5px;border:1px solid var(--border);border-radius:20px;padding:4px 11px;color:var(--muted)}
+.tag{font-size:12.5px;border:1px solid var(--border);border-radius:20px;padding:4px 11px;color:var(--muted)}
 .key-result{font-size:13px;color:var(--cyan);margin-top:6px}
 
 /* ---------- TECH STACK ---------- */
@@ -323,11 +324,13 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
 .footer-brand{display:flex;align-items:center;gap:14px}
 .footer-brand .logo{font-size:16px;color:var(--text)}
-.footer-links{display:flex;flex-wrap:wrap;gap:20px}
+.footer-links{display:flex;flex-wrap:wrap;column-gap:20px}
+.footer-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .footer-links a:hover,.footer-social a:hover{color:var(--text)}
-.footer-social{display:flex;align-items:center;gap:16px}
+.footer-social{display:flex;align-items:center;gap:4px}
+.footer-social > a.mono{margin-right:8px}
 .footer-social svg{width:20px;height:20px}
-.footer-social a{display:inline-flex;padding:4px 0}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 
 
 /* ---------- SHARED BITS ---------- */
@@ -341,7 +344,7 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
   border:1px solid rgba(91,140,255,.28);
 }
 .check-ico svg{width:22px;height:22px}
-.badge{font-size:10.5px;font-weight:500;vertical-align:middle;margin-left:6px;padding:3px 8px;border-radius:20px;color:var(--cyan);border:1px solid rgba(63,216,224,.4);background:rgba(63,216,224,.08)}
+.badge{font-size:12px;font-weight:500;vertical-align:middle;margin-left:6px;padding:3px 8px;border-radius:20px;color:var(--cyan);border:1px solid rgba(63,216,224,.4);background:rgba(63,216,224,.08)}
 
 /* ---------- AUDIT CHECKS ---------- */
 .check-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -353,7 +356,9 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
 .check-card h3{font-family:var(--font-display);font-size:17px;margin:6px 0 0}
 .check-card p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
 .check-card-cta{border-style:dashed;border-color:rgba(91,140,255,.45);background:linear-gradient(160deg,rgba(91,140,255,.07),transparent 70%)}
-.check-card-cta .text-link{margin-top:auto;padding-top:6px}
+.check-card-cta .text-link{margin-top:auto}
+/* standalone links get a 44px tap target; inline links in sentences are left alone */
+.check-card-cta .text-link,.request-grid .text-link{min-height:44px;align-self:flex-start}
 .passive-note{
   display:flex;align-items:center;gap:18px;margin-top:28px;padding:20px 24px;
   border:1px solid rgba(63,216,224,.3);border-radius:var(--radius);background:rgba(63,216,224,.05);
@@ -464,6 +469,7 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
   .testi-grid{grid-template-columns:1fr}
   .navlinks,.nav-inner .btn-primary{display:none}
   .hamburger{display:flex}
+  .btn-sm{min-height:44px}
   .code-card{display:none}
 }
 @media (max-width:640px){
