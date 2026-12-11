@@ -48,10 +48,10 @@ if (reduceMotion || !('IntersectionObserver' in window)){
 const twEl = document.getElementById('typewriter');
 if (twEl){
   const roles = [
-    'Building Scalable Web Applications',
-    'Django + DRF · React + Next.js',
-    'Multi-Tenant SaaS Architecture',
-    'Web3 & AI-Integrated Platforms'
+    'checking SPF, DKIM & DMARC…',
+    'measuring Core Web Vitals…',
+    'crawling for broken links…',
+    'reviewing security headers…'
   ];
   if (reduceMotion){
     twEl.textContent = roles[0];
@@ -134,34 +134,106 @@ if (navTargets.length && 'IntersectionObserver' in window){
   navTargets.forEach(s => sectionObserver.observe(s));
 }
 
-// ============ Contact form via Formspree ============
-const form = document.getElementById('contactForm');
-const statusEl = document.getElementById('formStatus');
-const submitBtn = document.getElementById('submitBtn');
-if (form) form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'Sending...';
-  statusEl.textContent = '';
-  try{
-    const res = await fetch(form.action, {
-      method:'POST',
-      body:new FormData(form),
-      headers:{'Accept':'application/json'}
-    });
-    if (res.ok){
-      statusEl.textContent = '✓ Message sent — I\'ll get back to you soon.';
-      statusEl.style.color = 'var(--cyan)';
-      form.reset();
-    } else {
-      statusEl.textContent = 'Something went wrong — please email me directly at nomikk08@gmail.com';
-      statusEl.style.color = '#ff8a8a';
+// ============ Forms (Formspree, submitted without a page reload) ============
+const FALLBACK_EMAIL = 'nomikk08@gmail.com';
+
+// Small-business owners type "mybusiness.com"; type=url needs a scheme.
+function normaliseUrl(input){
+  const v = input.value.trim();
+  if (v && !/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) input.value = 'https://' + v;
+}
+
+function fieldMessage(el){
+  const v = el.validity;
+  if (v.valueMissing){
+    if (el.type === 'checkbox') return 'Please tick this box so I can contact you.';
+    return 'This field is required.';
+  }
+  if (v.typeMismatch && el.type === 'email') return 'Please enter a valid email address, like you@business.com.';
+  if (v.typeMismatch && el.type === 'url') return 'Please enter your website address, like yourbusiness.com.';
+  return el.validationMessage;
+}
+
+function setFieldError(el, msg){
+  const err = document.getElementById(el.id + '-err');
+  if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  if (err) err.textContent = msg || '';
+}
+
+function validateForm(form){
+  let firstBad = null;
+  form.querySelectorAll('input[required], textarea[required]').forEach(el => {
+    if (el.type === 'url') normaliseUrl(el);
+    const ok = el.checkValidity();
+    setFieldError(el, ok ? '' : fieldMessage(el));
+    if (!ok && !firstBad) firstBad = el;
+  });
+  if (firstBad) firstBad.focus();
+  return !firstBad;
+}
+
+document.querySelectorAll('form.js-form').forEach(form => {
+  form.noValidate = true; // we show our own inline messages; without JS the browser validates
+  const statusEl = form.querySelector('.form-status');
+  const btn = form.querySelector('button[type="submit"]');
+  const btnLabel = btn.textContent;
+  const success = document.getElementById(form.dataset.success);
+
+  form.querySelectorAll('input[type="url"]').forEach(el => el.addEventListener('blur', () => normaliseUrl(el)));
+  form.querySelectorAll('input[required], textarea[required]').forEach(el => {
+    const evt = el.type === 'checkbox' ? 'change' : 'input';
+    el.addEventListener(evt, () => { if (el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) setFieldError(el, ''); });
+  });
+
+  const showError = (msg) => {
+    statusEl.classList.add('is-error');
+    statusEl.textContent = msg;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = '';
+    statusEl.classList.remove('is-error');
+    if (!validateForm(form)) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try{
+      const res = await fetch(form.action, {
+        method:'POST',
+        body:new FormData(form),
+        headers:{'Accept':'application/json'}
+      });
+      if (res.ok){
+        form.reset();
+        form.hidden = true;
+        if (success){ success.hidden = false; success.focus(); }
+      } else {
+        let detail = '';
+        try{
+          const data = await res.json();
+          if (data && Array.isArray(data.errors)) detail = data.errors.map(x => x.message).join(' ');
+        } catch(_){ /* non-JSON error */ }
+        showError((detail ? detail + ' ' : 'Something went wrong. ') + 'You can also email me at ' + FALLBACK_EMAIL + '.');
+      }
+    } catch(err){
+      showError('Network error, nothing was sent. Please try again or email me at ' + FALLBACK_EMAIL + '.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = btnLabel;
     }
-  } catch(err){
-    statusEl.textContent = 'Network error — please email me directly at nomikk08@gmail.com';
-    statusEl.style.color = '#ff8a8a';
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Send Message';
+  });
+
+  if (success){
+    const again = success.querySelector('.js-reset');
+    if (again) again.addEventListener('click', () => {
+      success.hidden = true;
+      form.hidden = false;
+      const first = form.querySelector('input:not([type="hidden"]):not([tabindex="-1"])');
+      if (first) first.focus();
+    });
   }
 });
+
+// ============ Footer year ============
+document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });

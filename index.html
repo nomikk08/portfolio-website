@@ -80,116 +80,351 @@
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
+<!-- Inline SVG icon sprite (stroke icons, inherit currentColor) -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 17a9 9 0 1 1 15.6 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13" r="1.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.7 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3"/></symbol>
+</svg>
+
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="#main" class="logo" aria-label="Noman Aijaz, back to top">NA<span class="dot">.</span><span class="logo-caret">_</span></a>
-    <nav class="navlinks" id="navlinks">
-      <a href="#work" data-nav>work</a>
-      <a href="#stack" data-nav>skills</a>
+    <a href="#main" class="logo" aria-label="Noman Aijaz, back to top">NA<span class="dot">.</span><span class="logo-caret" aria-hidden="true">_</span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#audit" data-nav>audit</a>
       <a href="#services" data-nav>services</a>
+      <a href="#work" data-nav>work</a>
       <a href="#about" data-nav>about</a>
       <a href="#contact" data-nav>contact</a>
     </nav>
-    <a href="#contact" class="btn btn-primary btn-sm">Contact me</a>
+    <a href="#get-audit" class="btn btn-primary btn-sm">Free audit</a>
     <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#work" data-nav>Work</a>
-  <a href="#stack" data-nav>Skills</a>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="#audit" data-nav>Audit</a>
   <a href="#services" data-nav>Services</a>
+  <a href="#work" data-nav>Work</a>
   <a href="#about" data-nav>About</a>
   <a href="#contact" data-nav>Contact</a>
-</div>
+  <a href="#get-audit" class="mobile-cta">Get a free website audit</a>
+</nav>
 
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div class="hero-copy reveal">
-      <div class="term-chip mono"><span class="term-dot"></span> available for new projects</div>
+    <div class="hero-copy hero-in">
+      <div class="term-chip mono"><span class="term-dot" aria-hidden="true"></span> free audits for small businesses</div>
       <span class="mono prompt" aria-hidden="true">$ whoami</span>
-      <h1 class="hero-title">
-        Noman Aijaz<br>
-        <span class="grad-text">Senior Python &amp;<br>Full-Stack Developer</span>
-      </h1>
+      <h1 class="hero-title" id="hero-title">I find what's broken on your website, <span class="grad-text">and fix it.</span></h1>
       <p class="hero-sub mono" id="typewriter" aria-hidden="true"></p>
-      <p class="hero-desc">I design and ship production-grade Django, DRF &amp; React systems — from multi-tenant SaaS platforms to Web3 integrations — for teams who need it built right the first time.</p>
+      <p class="hero-desc">Slow pages, a contact form that quietly fails, email anyone can fake in your name. I'm <strong>Noman Aijaz</strong>, a senior Python / full-stack engineer with 6 years of building production systems. I'll check your site for free and send you a plain-English, 1-page report within 48 hours.</p>
       <div class="hero-cta">
-        <a href="#work" class="btn btn-primary">View Projects</a>
-        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        <a href="#get-audit" class="btn btn-primary">Get a free website audit <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="sample-audit.html" class="btn btn-ghost">See a sample report</a>
       </div>
       <div class="stat-strip">
-        <div class="stat-chip"><span class="num" data-count="6" data-suffix="+">0</span><span class="lbl">years experience</span></div>
-        <div class="stat-chip"><span class="num" data-count="10" data-suffix="+">0</span><span class="lbl">SaaS products shipped</span></div>
-        <div class="stat-chip"><span class="lbl-only">Enterprise-grade delivery</span></div>
+        <div class="stat-chip"><span class="num" data-count="6" data-suffix="+">6+</span><span class="lbl">years engineering</span></div>
+        <div class="stat-chip"><span class="num">48h</span><span class="lbl">report turnaround</span></div>
+        <div class="stat-chip"><span class="num">$0</span><span class="lbl">for the audit</span></div>
       </div>
     </div>
-    <div class="hero-art reveal" style="--delay:.15s">
+    <div class="hero-art hero-in" style="--delay:.12s">
       <div class="float-wrap">
-        <img src="assets/hero-700.webp" srcset="assets/hero-700.webp 700w, assets/hero-1100.webp 1100w" sizes="(max-width: 980px) 92vw, 560px" width="1100" height="614" fetchpriority="high" alt="Illustration of a development workstation with cloud, API and analytics icons" class="hero-img">
+        <img src="assets/hero-700.webp" srcset="assets/hero-700.webp 700w, assets/hero-1100.webp 1100w" sizes="(max-width: 980px) 92vw, 560px" width="1100" height="614" fetchpriority="high" alt="Illustration of a laptop and dashboard surrounded by cloud, API, database and security icons" class="hero-img">
         <div class="code-card mono" aria-hidden="true">
           <div class="code-dots"><span></span><span></span><span></span></div>
-<pre><span class="c-kw">class</span> <span class="c-cl">Engineer</span>:
-  <span class="c-kw">def</span> <span class="c-fn">stack</span>(self):
-    <span class="c-kw">return</span> [
-      <span class="c-str">"Django"</span>, <span class="c-str">"DRF"</span>,
-      <span class="c-str">"React"</span>, <span class="c-str">"Next.js"</span>,
-      <span class="c-str">"Web3"</span>
-    ]</pre>
+<pre><span class="c-fn">$</span> audit yoursite.com
+<span class="c-ok">✓</span> HTTPS        ok
+<span class="c-bad">✗</span> DMARC        missing
+<span class="c-bad">✗</span> LCP          6.8s
+<span class="c-ok">✓</span> sitemap.xml  found
+<span class="c-kw">→ 2 critical · 4 fixes</span></pre>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section class="section" id="about">
-  <div class="wrap about-grid">
-    <div class="about-art reveal">
-      <img src="assets/about-480.webp" srcset="assets/about-480.webp 480w, assets/about-800.webp 800w" sizes="(max-width: 980px) 92vw, 460px" width="800" height="800" loading="lazy" decoding="async" alt="Illustration of a dual-monitor developer desk setup" class="about-img">
+<!-- ============ WEBSITE AUDIT ============ -->
+<section class="section" id="audit" aria-labelledby="audit-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow mono">// website-audit</span>
+      <h2 class="h2" id="audit-title">What I check on your website</h2>
+      <p class="sub">Seven areas that decide whether your site wins customers or quietly loses them, each scored and explained without jargon.</p>
     </div>
-    <div class="reveal" style="--delay:.1s">
-      <span class="eyebrow mono">// about</span>
-      <h2 class="h2">Six years turning ambitious specs into stable, scalable software</h2>
-      <p class="body-text">
-        I'm a Senior Python &amp; Full-Stack Developer based in Pakistan, currently building enterprise CMS platforms,
-        multi-tenant SaaS products and Web3 investment tools at Techstack Digital. My work spans the full stack —
-        Django &amp; DRF on the backend, React, Next.js and Vue on the front — with a habit of owning a feature from
-        database schema to deployed pixel.
-      </p>
-      <p class="body-text">
-        Along the way I've architected tenant-isolated HR platforms, built signal-driven cache-invalidation systems
-        for high-traffic CMS sites, synced Ethereum smart contracts with Django backends, and shipped AI-integrated
-        BI dashboards — always with an eye on performance, maintainability and the business result behind the code.
-      </p>
-      <div class="expertise-grid">
-        <div class="exp-card"><span class="exp-ico">◆</span>Backend Engineering</div>
-        <div class="exp-card"><span class="exp-ico">◇</span>Frontend Development</div>
-        <div class="exp-card"><span class="exp-ico">▲</span>Cloud &amp; DevOps</div>
-        <div class="exp-card"><span class="exp-ico">△</span>SaaS Architecture</div>
-        <div class="exp-card"><span class="exp-ico">●</span>AI Integrations</div>
-        <div class="exp-card"><span class="exp-ico">○</span>Web3 Development</div>
+
+    <ul class="check-grid">
+      <li class="check-card reveal">
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-server"/></svg></span>
+        <h3>Platform &amp; hosting</h3>
+        <p>What your site runs on, who hosts it, whether it's kept up to date, and whether you're overpaying.</p>
+      </li>
+      <li class="check-card reveal" style="--delay:.04s">
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <h3>Domain &amp; DNS health</h3>
+        <p>Expiry date, auto-renew and nameservers, so your domain never lapses and takes your site and email with it.</p>
+      </li>
+      <li class="check-card reveal" style="--delay:.08s">
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+        <h3>Email security</h3>
+        <p>SPF, DKIM and DMARC. Can someone send an email that looks like it came from you? For most small businesses, yes.</p>
+      </li>
+      <li class="check-card reveal" style="--delay:.12s">
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span>
+        <h3>Speed &amp; Core Web Vitals</h3>
+        <p>How fast your pages load on a real phone, and the images and scripts that slow them down.</p>
+      </li>
+      <li class="check-card reveal">
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+        <h3>SEO basics</h3>
+        <p>Page titles, meta descriptions, sitemap and structured data: what Google needs to show you to customers.</p>
+      </li>
+      <li class="check-card reveal" style="--delay:.04s">
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-layout"/></svg></span>
+        <h3>UX &amp; content</h3>
+        <p>Broken links, typos, the mobile layout and your contact flow. Can a customer actually reach you?</p>
+      </li>
+      <li class="check-card reveal" style="--delay:.08s">
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+        <h3>Security headers &amp; HTTPS</h3>
+        <p>Your certificate, HTTPS redirects and the browser security headers that block common attacks.</p>
+      </li>
+      <li class="check-card check-card-cta reveal" style="--delay:.12s">
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>
+        <h3>See it in a real report</h3>
+        <p>A full sample audit for a fictional company, laid out exactly as yours will be.</p>
+        <a href="sample-audit.html" class="text-link">View sample report <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </li>
+    </ul>
+
+    <div class="passive-note reveal">
+      <span class="check-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+      <p><strong>Passive checks only.</strong> I look at what anyone on the internet can already see: your public pages, DNS and email records, and the headers your server sends. No logins, no plugins, no load testing and no intrusive scanning.</p>
+    </div>
+
+    <!-- How it works -->
+    <div class="sec-head reveal how-head">
+      <span class="eyebrow mono">// how-it-works</span>
+      <h2 class="h2">Three steps, no commitment</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num mono" aria-hidden="true">01</span>
+        <h3>Send your URL</h3>
+        <p>Fill in the short form below. All I need is your website address. No passwords, no access.</p>
+      </li>
+      <li class="step reveal" style="--delay:.06s">
+        <span class="step-num mono" aria-hidden="true">02</span>
+        <h3>Get a 1-page report in 48h</h3>
+        <p>Findings ranked Critical, Important or Nice-to-have, each with what it costs your business and how long it takes to fix.</p>
+      </li>
+      <li class="step reveal" style="--delay:.12s">
+        <span class="step-num mono" aria-hidden="true">03</span>
+        <h3>Fix it yourself, or have me fix it</h3>
+        <p>The report is yours to keep. Hand it to your web person, or I can fix it for you on the platform you already use.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section class="section section-tight" id="packages" aria-labelledby="packages-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow mono">// packages</span>
+      <h2 class="h2" id="packages-title">Start free. Pay only for what you want fixed.</h2>
+    </div>
+    <div class="pkg-grid">
+      <article class="pkg-card reveal">
+        <h3>Free Audit</h3>
+        <p class="pkg-price"><span class="amount">$0</span></p>
+        <p class="pkg-desc">A clear picture of what's wrong and what matters most.</p>
+        <ul class="pkg-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>1-page report covering all 7 areas</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Findings ranked by severity</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Plain-English fixes with effort estimates</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Delivered within 48 hours, no obligation</li>
+        </ul>
+        <a href="#get-audit" class="btn btn-ghost">Get my free audit</a>
+      </article>
+      <article class="pkg-card pkg-featured reveal" style="--delay:.06s">
+        <h3>Fix Pack</h3>
+        <!-- TODO price: Fix Pack -->
+        <p class="pkg-price"><span class="amount">[PRICE]</span></p>
+        <p class="pkg-desc">I fix what the audit found, on the platform you already have.</p>
+        <ul class="pkg-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Critical and Important findings fixed</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>SPF, DKIM and DMARC set up properly</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Speed, SEO and security-header fixes</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Before-and-after report</li>
+        </ul>
+        <a href="#get-audit" class="btn btn-primary">Start with a free audit</a>
+      </article>
+      <article class="pkg-card reveal" style="--delay:.12s">
+        <h3>Rebuild</h3>
+        <!-- TODO price: Rebuild -->
+        <p class="pkg-price"><span class="amount">[PRICE]</span></p>
+        <p class="pkg-desc">When patching isn't worth it: a fast, modern site you own.</p>
+        <ul class="pkg-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Migration from Wix, Squarespace or WordPress</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Content, URLs and SEO carried over with redirects</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hosting, domain and email set up correctly</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Handover and simple docs</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Talk about a rebuild</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ME ============ -->
+<section class="why-strip" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="why-title">Why work with me</h2>
+    <ul class="why-grid">
+      <li class="why-item reveal"><span class="why-ico"><svg aria-hidden="true"><use href="#i-code"/></svg></span><div><strong>6 years backend &amp; full-stack</strong><span>Production Django, React and Next.js, not page-builder templates.</span></div></li>
+      <li class="why-item reveal" style="--delay:.05s"><span class="why-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><div><strong>Multi-tenant SaaS</strong><span>Platforms where one bug hits every customer, so I check carefully.</span></div></li>
+      <li class="why-item reveal" style="--delay:.1s"><span class="why-ico"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><div><strong>AWS &amp; Docker</strong><span>Hosting, DNS, deployments and CI/CD are day-to-day work.</span></div></li>
+      <li class="why-item reveal" style="--delay:.15s"><span class="why-ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>Security-minded</strong><span>Email authentication, headers and HTTPS done properly, not ticked off.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ AUDIT REQUEST FORM ============ -->
+<section class="section" id="get-audit" aria-labelledby="get-audit-title">
+  <div class="wrap request-grid">
+    <div class="reveal">
+      <span class="eyebrow mono">// request-audit</span>
+      <h2 class="h2" id="get-audit-title">Get your free website audit</h2>
+      <p class="body-text">Tell me where your site lives. Within 48 hours you'll get a 1-page report showing what's broken, why it matters to your business, and how to fix it.</p>
+      <ul class="pkg-list request-list">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>No passwords or site access needed</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Passive checks of public information only</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>No obligation and no sales pressure</li>
+      </ul>
+      <a href="sample-audit.html" class="text-link">See what the report looks like <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <div class="form-card reveal" style="--delay:.08s">
+      <form id="auditForm" class="contact-form js-form" action="https://formspree.io/f/xkodokov" method="POST" data-success="auditSuccess">
+        <input type="hidden" name="_subject" value="New audit request">
+        <input type="hidden" name="form" value="audit-request">
+        <div class="hp" aria-hidden="true">
+          <label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="field">
+          <label for="a-name">Name</label>
+          <input id="a-name" type="text" name="name" autocomplete="name" required aria-describedby="a-name-err">
+          <p class="field-err" id="a-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="a-email">Email</label>
+          <input id="a-email" type="email" name="email" autocomplete="email" required aria-describedby="a-email-err">
+          <p class="field-err" id="a-email-err"></p>
+        </div>
+        <div class="field">
+          <label for="a-url">Website URL</label>
+          <input id="a-url" type="url" name="website" inputmode="url" autocomplete="url" placeholder="https://yourbusiness.com" required aria-describedby="a-url-hint a-url-err">
+          <p class="field-hint" id="a-url-hint">Just the address is fine. I'll add the https:// for you.</p>
+          <p class="field-err" id="a-url-err"></p>
+        </div>
+        <div class="field">
+          <label for="a-msg">What's bothering you about your site? <span class="opt">(optional)</span></label>
+          <textarea id="a-msg" name="message" rows="4"></textarea>
+        </div>
+        <div class="field field-check">
+          <input id="a-consent" type="checkbox" name="consent" value="yes" required aria-describedby="a-consent-err">
+          <label for="a-consent">I own this website or am authorised to request a review of it, and I'm happy to be contacted by email about the audit.</label>
+          <p class="field-err" id="a-consent-err"></p>
+        </div>
+        <button type="submit" class="btn btn-primary">Request my free audit</button>
+        <p class="form-status mono" role="status" aria-live="polite"></p>
+      </form>
+      <div class="form-success" id="auditSuccess" tabindex="-1" hidden>
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+        <h3>Request received</h3>
+        <p>Thanks! I'll review your site and email your report within 48 hours. If you don't see it, check your spam folder.</p>
+        <button type="button" class="btn btn-ghost js-reset">Request another audit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow mono">// services</span>
+      <h2 class="h2" id="services-title">How I can help</h2>
+      <p class="sub">From a one-off fix to a full product build.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card service-new reveal">
+        <img src="assets/process-testing.webp" alt="" width="52" height="52" loading="lazy" decoding="async" class="svc-ico">
+        <h3>Website Audit &amp; Fixes <span class="badge mono">new</span></h3>
+        <p>A plain-English audit of what's broken, slow or insecure on your site, then the fixes, on the platform you already have.</p>
+      </div>
+      <div class="service-card reveal" style="--delay:.05s">
+        <img src="assets/svc-cms.webp" alt="" width="52" height="52" loading="lazy" decoding="async" class="svc-ico">
+        <h3>Website Rebuild / Migration</h3>
+        <p>Move from Wix, Squarespace or an ageing WordPress to a fast, modern site you own, with URLs, SEO and email carried over.</p>
+      </div>
+      <div class="service-card reveal" style="--delay:.1s">
+        <img src="assets/svc-webapp.webp" alt="" width="52" height="52" loading="lazy" decoding="async" class="svc-ico">
+        <h3>Custom Web App Development</h3>
+        <p>Full-stack builds from database schema to deployed interface, tailored to how your team actually works.</p>
+      </div>
+      <div class="service-card reveal" style="--delay:.15s">
+        <img src="assets/svc-saas.webp" alt="" width="52" height="52" loading="lazy" decoding="async" class="svc-ico">
+        <h3>SaaS &amp; API Development</h3>
+        <p>Multi-tenant SaaS built to scale past your first customers, and documented, versioned APIs that connect cleanly to the systems you already run.</p>
+      </div>
+      <div class="service-card reveal" style="--delay:.2s">
+        <img src="assets/svc-cloud.webp" alt="" width="52" height="52" loading="lazy" decoding="async" class="svc-ico">
+        <h3>Cloud Hosting &amp; Deployment</h3>
+        <p>AWS, Docker, Nginx and CI/CD pipelines set up for continuous delivery and uptime you don't have to think about.</p>
+      </div>
+      <div class="service-card reveal" style="--delay:.25s">
+        <img src="assets/svc-consulting.webp" alt="" width="52" height="52" loading="lazy" decoding="async" class="svc-ico">
+        <h3>Technical Consulting</h3>
+        <p>Architecture reviews and hands-on guidance for teams navigating a tricky technical decision.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ PROJECTS ============ -->
-<section class="section" id="work">
+<section class="section" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow mono">// featured-work</span>
-      <h2 class="h2">Projects that shipped, scaled, and stayed up</h2>
+      <h2 class="h2" id="work-title">Projects that shipped, scaled, and stayed up</h2>
       <p class="sub">A selection of production systems I've architected and built end to end.</p>
     </div>
 
     <div class="project-grid">
       <article class="project-card reveal">
-        <div class="project-media"><img src="assets/project-cms-600.webp" srcset="assets/project-cms-600.webp 600w, assets/project-cms-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Enterprise Django CMS Platform"></div>
+        <div class="project-media"><img src="assets/project-cms-600.webp" srcset="assets/project-cms-600.webp 600w, assets/project-cms-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Isometric illustration of a content management dashboard with a page editor, database and admin settings"></div>
         <div class="project-body">
           <h3>Enterprise Django CMS Platform</h3>
           <p>Multi-tenant CMS powering enterprise content teams, with a signal-driven Cloudflare cache-invalidation layer that purges only affected pages, plus custom plugins, multilingual workflows and Algolia search.</p>
@@ -199,7 +434,7 @@
       </article>
 
       <article class="project-card reveal" style="--delay:.05s">
-        <div class="project-media"><img src="assets/project-hr-600.webp" srcset="assets/project-hr-600.webp 600w, assets/project-hr-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Multi-Tenant HR SaaS Platform"></div>
+        <div class="project-media"><img src="assets/project-hr-600.webp" srcset="assets/project-hr-600.webp 600w, assets/project-hr-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Isometric illustration of a cloud server connected to payroll, calendar and employee-profile modules"></div>
         <div class="project-body">
           <h3>Multi-Tenant HR SaaS Platform</h3>
           <p>Architected from scratch on Django REST Framework with django-tenants schema isolation, JWT auth and OpenAPI docs, paired with a React + Vite + TypeScript frontend.</p>
@@ -209,9 +444,9 @@
       </article>
 
       <article class="project-card reveal" style="--delay:.1s">
-        <div class="project-media"><img src="assets/project-corp-600.webp" srcset="assets/project-corp-600.webp 600w, assets/project-corp-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Corporate Website built with Payload CMS and Next.js"></div>
+        <div class="project-media"><img src="assets/project-corp-600.webp" srcset="assets/project-corp-600.webp 600w, assets/project-corp-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Isometric illustration of a corporate web page linked to a Next.js frontend, a CMS and fast-delivery icons"></div>
         <div class="project-body">
-          <h3>Corporate Website — Payload CMS + Next.js</h3>
+          <h3>Corporate Website: Payload CMS + Next.js</h3>
           <p>Custom collections, dynamic Lexical blocks, live preview, form builder and SEO/redirect plugins, styled with Tailwind CSS and Radix UI for an editor-friendly, fast static site.</p>
           <div class="tag-row"><span class="tag">Next.js</span><span class="tag">Payload CMS</span><span class="tag">Tailwind</span><span class="tag">Radix UI</span></div>
           <div class="key-result">Key result: editor-friendly content modeling, fast static delivery</div>
@@ -219,7 +454,7 @@
       </article>
 
       <article class="project-card reveal" style="--delay:.15s">
-        <div class="project-media"><img src="assets/project-blockchain-600.webp" srcset="assets/project-blockchain-600.webp 600w, assets/project-blockchain-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Blockchain Investment Platform"></div>
+        <div class="project-media"><img src="assets/project-blockchain-600.webp" srcset="assets/project-blockchain-600.webp 600w, assets/project-blockchain-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Isometric illustration of an investment dashboard with charts, linked blockchain blocks and wallet sign-in"></div>
         <div class="project-body">
           <h3>Blockchain Investment Platform</h3>
           <p>On-chain smart contracts over JSON-RPC (ethers.js, Privy auth) synced with a Django backend to track investments, bundles, deferred payouts and pool funding.</p>
@@ -229,9 +464,9 @@
       </article>
 
       <article class="project-card reveal" style="--delay:.2s">
-        <div class="project-media"><img src="assets/project-chatbot-600.webp" srcset="assets/project-chatbot-600.webp 600w, assets/project-chatbot-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="AI Chatbot Platform"></div>
+        <div class="project-media"><img src="assets/project-chatbot-600.webp" srcset="assets/project-chatbot-600.webp 600w, assets/project-chatbot-1000.webp 1000w" sizes="(max-width: 980px) 92vw, 600px" width="1000" height="747" loading="lazy" decoding="async" alt="Isometric illustration of a chatbot answering a question, backed by an Elasticsearch cluster and speech-to-text"></div>
         <div class="project-body">
-          <h3>AI Chatbot Platform — Cronus</h3>
+          <h3>AI Chatbot Platform: Cronus</h3>
           <p>A three-node Elasticsearch cluster indexing Wikipedia &amp; Stack Overflow data, a Django web panel with speech-to-text and MongoDB, fully Dockerized for deployment.</p>
           <div class="tag-row"><span class="tag">Elasticsearch</span><span class="tag">Django</span><span class="tag">MongoDB</span><span class="tag">Docker</span></div>
           <div class="key-result">Key result: fast, relevant answers to complex queries</div>
@@ -241,95 +476,53 @@
   </div>
 </section>
 
-<!-- ============ TECH STACK ============ -->
-<section class="section stack-section" id="stack">
-  <div class="stack-bg" aria-hidden="true" style="background-image:url('assets/techstack-bg.webp')"></div>
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow mono">// tech-stack</span>
-      <h2 class="h2">Tools I reach for, by layer</h2>
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-art reveal">
+      <img src="assets/about-480.webp" srcset="assets/about-480.webp 480w, assets/about-800.webp 800w" sizes="(max-width: 980px) 92vw, 460px" width="800" height="800" loading="lazy" decoding="async" alt="Illustration of a dual-monitor developer desk with code and charts on screen" class="about-img">
     </div>
-    <div class="stack-grid">
-      <div class="stack-col reveal">
-        <h4>Backend</h4>
-        <div class="pill-row"><span class="pill">Python</span><span class="pill">Django</span><span class="pill">DRF</span><span class="pill">FastAPI</span><span class="pill">Flask</span><span class="pill">Celery</span></div>
-      </div>
-      <div class="stack-col reveal" style="--delay:.05s">
-        <h4>Frontend</h4>
-        <div class="pill-row"><span class="pill">React</span><span class="pill">Next.js</span><span class="pill">TypeScript</span><span class="pill">Vue.js</span><span class="pill">Tailwind CSS</span></div>
-      </div>
-      <div class="stack-col reveal" style="--delay:.1s">
-        <h4>Databases</h4>
-        <div class="pill-row"><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">MongoDB</span><span class="pill">Redis</span><span class="pill">Elasticsearch</span></div>
-      </div>
-      <div class="stack-col reveal" style="--delay:.15s">
-        <h4>Cloud &amp; DevOps</h4>
-        <div class="pill-row"><span class="pill">Docker</span><span class="pill">AWS</span><span class="pill">Nginx</span><span class="pill">Cloudflare</span><span class="pill">GitHub Actions</span></div>
-      </div>
-      <div class="stack-col reveal" style="--delay:.2s">
-        <h4>Web3</h4>
-        <div class="pill-row"><span class="pill">ethers.js</span><span class="pill">Privy</span><span class="pill">Smart Contracts</span><span class="pill">JSON-RPC</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow mono">// services</span>
-      <h2 class="h2">How I can help</h2>
-    </div>
-    <div class="service-grid">
-      <div class="service-card reveal">
-        <img src="assets/svc-webapp.webp" width="52" height="52" loading="lazy" decoding="async" alt="" class="svc-ico">
-        <h3>Custom Web App Development</h3>
-        <p>Full-stack builds from database schema to deployed interface, tailored to how your team actually works.</p>
-      </div>
-      <div class="service-card reveal" style="--delay:.05s">
-        <img src="assets/svc-saas.webp" width="52" height="52" loading="lazy" decoding="async" alt="" class="svc-ico">
-        <h3>SaaS Product Development</h3>
-        <p>Multi-tenant architecture, subscription logic and onboarding flows built to scale past your first customers.</p>
-      </div>
-      <div class="service-card reveal" style="--delay:.1s">
-        <img src="assets/svc-api.webp" width="52" height="52" loading="lazy" decoding="async" alt="" class="svc-ico">
-        <h3>API Development &amp; Integration</h3>
-        <p>Documented, versioned REST &amp; JSON-RPC APIs that connect cleanly to the systems you already run.</p>
-      </div>
-      <div class="service-card reveal" style="--delay:.15s">
-        <img src="assets/svc-cms.webp" width="52" height="52" loading="lazy" decoding="async" alt="" class="svc-ico">
-        <h3>CMS Development</h3>
-        <p>Django CMS and Payload builds with editor-friendly content modeling and fast page delivery.</p>
-      </div>
-      <div class="service-card reveal" style="--delay:.2s">
-        <img src="assets/svc-cloud.webp" width="52" height="52" loading="lazy" decoding="async" alt="" class="svc-ico">
-        <h3>Cloud Infrastructure &amp; Deployment</h3>
-        <p>Docker, Nginx and CI/CD pipelines set up for continuous delivery and uptime you don't think about.</p>
-      </div>
-      <div class="service-card reveal" style="--delay:.25s">
-        <img src="assets/svc-consulting.webp" width="52" height="52" loading="lazy" decoding="async" alt="" class="svc-ico">
-        <h3>Technical Consulting</h3>
-        <p>Architecture reviews and hands-on guidance for teams navigating a tricky technical decision.</p>
-      </div>
+    <div class="reveal" style="--delay:.1s">
+      <span class="eyebrow mono">// about</span>
+      <h2 class="h2" id="about-title">Six years turning ambitious specs into stable, scalable software</h2>
+      <p class="body-text">
+        I'm a Senior Python &amp; Full-Stack Developer based in Pakistan, currently building enterprise CMS platforms,
+        multi-tenant SaaS products and Web3 investment tools at Techstack Digital. My work spans the full stack:
+        Django &amp; DRF on the backend, React, Next.js and Vue on the front, and I own features from
+        database schema to deployed pixel.
+      </p>
+      <p class="body-text">
+        I've architected tenant-isolated HR platforms, built signal-driven cache-invalidation systems
+        for high-traffic CMS sites, synced Ethereum smart contracts with Django backends, and shipped AI-integrated
+        BI dashboards. The same habits (performance, security, the business result behind the code) are what
+        I bring to every website audit.
+      </p>
+      <ul class="expertise-grid">
+        <li class="exp-card"><span class="exp-ico" aria-hidden="true">◆</span>Backend Engineering</li>
+        <li class="exp-card"><span class="exp-ico" aria-hidden="true">◇</span>Frontend Development</li>
+        <li class="exp-card"><span class="exp-ico" aria-hidden="true">▲</span>Cloud &amp; DevOps</li>
+        <li class="exp-card"><span class="exp-ico" aria-hidden="true">△</span>SaaS Architecture</li>
+        <li class="exp-card"><span class="exp-ico" aria-hidden="true">●</span>AI Integrations</li>
+        <li class="exp-card"><span class="exp-ico" aria-hidden="true">○</span>Web3 Development</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ============ EXPERIENCE TIMELINE ============ -->
-<section class="section" id="experience">
+<section class="section" id="experience" aria-labelledby="experience-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow mono">// experience</span>
-      <h2 class="h2">Where I've built this</h2>
+      <h2 class="h2" id="experience-title">Where I've built this</h2>
     </div>
     <div class="timeline">
-      <div class="timeline-line" id="timelineLine"></div>
+      <div class="timeline-line" id="timelineLine" aria-hidden="true"></div>
 
       <div class="tl-item reveal">
-        <div class="tl-dot"></div>
+        <div class="tl-dot" aria-hidden="true"></div>
         <div class="tl-content">
-          <div class="tl-date mono">Jan 2025 — Present</div>
+          <div class="tl-date mono">Jan 2025 – Present</div>
           <h3>Senior Python / Full-Stack Developer <span class="tl-co">· Techstack Digital</span></h3>
           <ul>
             <li>Delivered full-stack work across an enterprise Django CMS, a multi-tenant HR SaaS, a Payload CMS site and a Web3 investment platform.</li>
@@ -341,13 +534,13 @@
       </div>
 
       <div class="tl-item reveal" style="--delay:.05s">
-        <div class="tl-dot"></div>
+        <div class="tl-dot" aria-hidden="true"></div>
         <div class="tl-content">
-          <div class="tl-date mono">Jun 2023 — Dec 2025</div>
+          <div class="tl-date mono">Jun 2023 – Dec 2025</div>
           <h3>Python Django Developer <span class="tl-co">· SafetyEQ</span></h3>
           <ul>
             <li>Architected a multi-tenant SaaS with Django Tenants, cutting resource overlap by 40%.</li>
-            <li>Partnered with AI engineers on BI dashboards — 80% faster data flow, 30% higher dashboard performance.</li>
+            <li>Partnered with AI engineers on BI dashboards: 80% faster data flow, 30% higher dashboard performance.</li>
             <li>Optimized complex queries, reducing load times by up to 50%.</li>
             <li>Ran CI/CD via Docker, Nginx, GitHub Actions and AWS EC2 at 99.9% uptime.</li>
           </ul>
@@ -355,9 +548,9 @@
       </div>
 
       <div class="tl-item reveal" style="--delay:.1s">
-        <div class="tl-dot"></div>
+        <div class="tl-dot" aria-hidden="true"></div>
         <div class="tl-content">
-          <div class="tl-date mono">Sep 2021 — May 2023</div>
+          <div class="tl-date mono">Sep 2021 – May 2023</div>
           <h3>Python Developer <span class="tl-co">· Innovative Solutions</span></h3>
           <ul>
             <li>Built Cronus, an AI chatbot, on a three-node Elasticsearch cluster with a Django + MongoDB web panel and speech-to-text.</li>
@@ -367,9 +560,9 @@
       </div>
 
       <div class="tl-item reveal" style="--delay:.15s">
-        <div class="tl-dot"></div>
+        <div class="tl-dot" aria-hidden="true"></div>
         <div class="tl-content">
-          <div class="tl-date mono">Jan 2020 — Aug 2021</div>
+          <div class="tl-date mono">Jan 2020 – Aug 2021</div>
           <h3>Python Developer <span class="tl-co">· Coderatory Software House</span></h3>
           <ul>
             <li>Built and managed APIs in Flask backed by SQL and PostgreSQL.</li>
@@ -381,122 +574,211 @@
   </div>
 </section>
 
-<!-- ============ PROCESS ============ -->
-<section class="section" id="process">
+<!-- ============ TECH STACK ============ -->
+<section class="section stack-section" id="stack" aria-labelledby="stack-title">
+  <div class="stack-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow mono">// process</span>
-      <h2 class="h2">How a project moves from idea to production</h2>
+      <span class="eyebrow mono">// tech-stack</span>
+      <h2 class="h2" id="stack-title">Tools I reach for, by layer</h2>
     </div>
-    <div class="process-row">
-      <div class="proc-step reveal">
-        <img src="assets/process-discovery.webp" width="62" height="64" loading="lazy" decoding="async" alt="">
-        <div class="proc-num mono">01</div>
-        <h4>Discovery</h4>
-        <p>Understand the goal, users and constraints before a line of code is written.</p>
+    <div class="stack-grid">
+      <div class="stack-col reveal">
+        <h3>Backend</h3>
+        <div class="pill-row"><span class="pill">Python</span><span class="pill">Django</span><span class="pill">DRF</span><span class="pill">FastAPI</span><span class="pill">Flask</span><span class="pill">Celery</span></div>
       </div>
-      <div class="proc-arrow">→</div>
-      <div class="proc-step reveal" style="--delay:.05s">
-        <img src="assets/process-architecture.webp" width="62" height="64" loading="lazy" decoding="async" alt="">
-        <div class="proc-num mono">02</div>
-        <h4>Architecture</h4>
-        <p>Design the data model, service boundaries and integrations up front.</p>
+      <div class="stack-col reveal" style="--delay:.05s">
+        <h3>Frontend</h3>
+        <div class="pill-row"><span class="pill">React</span><span class="pill">Next.js</span><span class="pill">TypeScript</span><span class="pill">Vue.js</span><span class="pill">Tailwind CSS</span></div>
       </div>
-      <div class="proc-arrow">→</div>
-      <div class="proc-step reveal" style="--delay:.1s">
-        <img src="assets/process-development.webp" width="62" height="64" loading="lazy" decoding="async" alt="">
-        <div class="proc-num mono">03</div>
-        <h4>Development</h4>
-        <p>Build in reviewable increments, backend and frontend in step.</p>
+      <div class="stack-col reveal" style="--delay:.1s">
+        <h3>Databases</h3>
+        <div class="pill-row"><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">MongoDB</span><span class="pill">Redis</span><span class="pill">Elasticsearch</span></div>
       </div>
-      <div class="proc-arrow">→</div>
-      <div class="proc-step reveal" style="--delay:.15s">
-        <img src="assets/process-testing.webp" width="62" height="64" loading="lazy" decoding="async" alt="">
-        <div class="proc-num mono">04</div>
-        <h4>Testing</h4>
-        <p>Validate against real usage patterns, not just the happy path.</p>
+      <div class="stack-col reveal" style="--delay:.15s">
+        <h3>Cloud &amp; DevOps</h3>
+        <div class="pill-row"><span class="pill">Docker</span><span class="pill">AWS</span><span class="pill">Nginx</span><span class="pill">Cloudflare</span><span class="pill">GitHub Actions</span></div>
       </div>
-      <div class="proc-arrow">→</div>
-      <div class="proc-step reveal" style="--delay:.2s">
-        <img src="assets/process-deployment.webp" width="62" height="64" loading="lazy" decoding="async" alt="">
-        <div class="proc-num mono">05</div>
-        <h4>Deployment</h4>
-        <p>Ship through CI/CD with zero-downtime releases as the default.</p>
-      </div>
-      <div class="proc-arrow">→</div>
-      <div class="proc-step reveal" style="--delay:.25s">
-        <img src="assets/process-maintenance.webp" width="62" height="64" loading="lazy" decoding="async" alt="">
-        <div class="proc-num mono">06</div>
-        <h4>Maintenance</h4>
-        <p>Monitor, fix and evolve the system as real usage teaches you more.</p>
+      <div class="stack-col reveal" style="--delay:.2s">
+        <h3>Web3</h3>
+        <div class="pill-row"><span class="pill">ethers.js</span><span class="pill">Privy</span><span class="pill">Smart Contracts</span><span class="pill">JSON-RPC</span></div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============ PROCESS ============ -->
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow mono">// process</span>
+      <h2 class="h2" id="process-title">How a build moves from idea to production</h2>
+    </div>
+    <ol class="process-row">
+      <li class="proc-step reveal">
+        <img src="assets/process-discovery.webp" alt="" width="62" height="64" loading="lazy" decoding="async">
+        <div class="proc-num mono" aria-hidden="true">01</div>
+        <h3>Discovery</h3>
+        <p>Understand the goal, users and constraints before a line of code is written.</p>
+      </li>
+      <li class="proc-arrow" aria-hidden="true">→</li>
+      <li class="proc-step reveal" style="--delay:.05s">
+        <img src="assets/process-architecture.webp" alt="" width="62" height="64" loading="lazy" decoding="async">
+        <div class="proc-num mono" aria-hidden="true">02</div>
+        <h3>Architecture</h3>
+        <p>Design the data model, service boundaries and integrations up front.</p>
+      </li>
+      <li class="proc-arrow" aria-hidden="true">→</li>
+      <li class="proc-step reveal" style="--delay:.1s">
+        <img src="assets/process-development.webp" alt="" width="62" height="64" loading="lazy" decoding="async">
+        <div class="proc-num mono" aria-hidden="true">03</div>
+        <h3>Development</h3>
+        <p>Build in reviewable increments, backend and frontend in step.</p>
+      </li>
+      <li class="proc-arrow" aria-hidden="true">→</li>
+      <li class="proc-step reveal" style="--delay:.15s">
+        <img src="assets/process-testing.webp" alt="" width="62" height="64" loading="lazy" decoding="async">
+        <div class="proc-num mono" aria-hidden="true">04</div>
+        <h3>Testing</h3>
+        <p>Validate against real usage patterns, not just the happy path.</p>
+      </li>
+      <li class="proc-arrow" aria-hidden="true">→</li>
+      <li class="proc-step reveal" style="--delay:.2s">
+        <img src="assets/process-deployment.webp" alt="" width="62" height="64" loading="lazy" decoding="async">
+        <div class="proc-num mono" aria-hidden="true">05</div>
+        <h3>Deployment</h3>
+        <p>Ship through CI/CD with zero-downtime releases as the default.</p>
+      </li>
+      <li class="proc-arrow" aria-hidden="true">→</li>
+      <li class="proc-step reveal" style="--delay:.25s">
+        <img src="assets/process-maintenance.webp" alt="" width="62" height="64" loading="lazy" decoding="async">
+        <div class="proc-num mono" aria-hidden="true">06</div>
+        <h3>Maintenance</h3>
+        <p>Monitor, fix and evolve the system as real usage teaches you more.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ TESTIMONIALS ============ -->
-<section class="section" id="testimonials">
+<section class="section" id="testimonials" aria-labelledby="testimonials-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow mono">// testimonials</span>
-      <h2 class="h2">What people who've worked with me say</h2>
+      <h2 class="h2" id="testimonials-title">What people who've worked with me say</h2>
     </div>
     <div class="testi-grid">
-      <div class="testi-card reveal">
-        <p class="testi-quote">“Noman brought strong Python, Django and Elasticsearch expertise to our AI Voice Assistant and Fake-News Detection platforms — handling complex backend and data work professionally, and always on time. I'd recommend him for any Python, AI or NLP project.”</p>
-        <div class="testi-person">
+      <figure class="testi-card reveal">
+        <blockquote class="testi-quote">“Noman brought strong Python, Django and Elasticsearch expertise to our AI Voice Assistant and Fake-News Detection platforms, handling complex backend and data work professionally, and always on time. I'd recommend him for any Python, AI or NLP project.”</blockquote>
+        <figcaption class="testi-person">
           <img src="assets/avatar-1.webp" alt="" aria-hidden="true" width="42" height="42" loading="lazy" decoding="async">
           <div><strong>Mohsin Ali</strong><span>Sr. AI Engineer</span></div>
-        </div>
-      </div>
-      <div class="testi-card reveal" style="--delay:.05s">
-        <p class="testi-quote">“Noman is one of the most reliable engineers on our team. He owns everything from Django architecture to frontend delivery across every client project we hand him, and consistently raises the bar on code quality.”</p>
-        <div class="testi-person">
+        </figcaption>
+      </figure>
+      <figure class="testi-card reveal" style="--delay:.05s">
+        <blockquote class="testi-quote">“Noman is one of the most reliable engineers on our team. He owns everything from Django architecture to frontend delivery across every client project we hand him, and consistently raises the bar on code quality.”</blockquote>
+        <figcaption class="testi-person">
           <img src="assets/avatar-2.webp" alt="" aria-hidden="true" width="42" height="42" loading="lazy" decoding="async">
           <div><strong>Hassan Ahmed</strong><span>COO, Techstack Digital</span></div>
-        </div>
-      </div>
-      <div class="testi-card reveal" style="--delay:.1s">
-        <p class="testi-quote">“Noman built our corporate website from the ground up — fast, editor-friendly and exactly on brief. He clearly understands both the engineering and the business side of what he's building.”</p>
-        <div class="testi-person">
+        </figcaption>
+      </figure>
+      <figure class="testi-card reveal" style="--delay:.1s">
+        <blockquote class="testi-quote">“Noman built our corporate website from the ground up: fast, editor-friendly and exactly on brief. He clearly understands both the engineering and the business side of what he's building.”</blockquote>
+        <figcaption class="testi-person">
           <img src="assets/avatar-3.webp" alt="" aria-hidden="true" width="42" height="42" loading="lazy" decoding="async">
           <div><strong>Usman Malik</strong><span>CEO</span></div>
-        </div>
-      </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow mono">// faq</span>
+      <h2 class="h2" id="faq-title">Questions business owners ask</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary>Is the audit really free?</summary>
+        <p>Yes. The audit and the 1-page report cost nothing and there's no obligation. Most sites I look at have at least one problem worth fixing, and some owners will want my help with it. If yours is in great shape, I'll tell you that too.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you need access to my site?</summary>
+        <p>No. The audit is passive: I only look at what's already public, meaning your pages, your DNS and email records, and the headers your server sends. No passwords, admin access or plugins. If you hire me for fixes, we'll set up access together at that point.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How long does it take?</summary>
+        <p>You'll get the report within 48 hours of sending your URL. How long fixes take depends on what the audit finds, so each finding in the report comes with an effort estimate.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can you fix it on my platform (Wix, Squarespace, WordPress)?</summary>
+        <p>Usually, yes. Email records, domain and DNS settings, page titles, images and broken links can all be fixed without moving platforms. Some platforms restrict things like security headers or speed tuning. When a limit like that is holding you back, I'll explain the trade-off and whether a rebuild is worth it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I pay?</summary>
+        <!-- TODO payment: confirm payment methods and terms -->
+        <p>The audit is free, so nothing is due up front. For a Fix Pack or a rebuild you'll get a quote before any work starts, and you can pay by [PAYMENT METHODS].</p>
+      </details>
     </div>
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="section contact-section" id="contact">
+<section class="section contact-section" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <div class="term-chip mono"><span class="term-dot"></span> available for new projects</div>
-      <h2 class="h2">Let's build something scalable together</h2>
-      <p class="body-text">Have a project in mind, or need a senior engineer to take something over the line? I typically reply within a day. Notice period on current engagements: 30 days.</p>
+      <div class="term-chip mono"><span class="term-dot" aria-hidden="true"></span> available for new projects</div>
+      <h2 class="h2" id="contact-title">Bigger project in mind?</h2>
+      <p class="body-text">A rebuild, a custom web app, or a senior engineer to take something over the line: tell me what you're working on. I typically reply within a day. For a website audit, use the <a href="#get-audit" class="text-link">free audit form</a> instead.</p>
 
-      <form id="contactForm" class="contact-form" action="https://formspree.io/f/xkodokov" method="POST">
-        <label>Name<input type="text" name="name" required></label>
-        <label>Email<input type="email" name="email" required></label>
-        <label>Message<textarea name="message" rows="5" required></textarea></label>
-        <button type="submit" class="btn btn-primary" id="submitBtn">Send Message</button>
-        <p class="form-status mono" id="formStatus"></p>
+      <form id="contactForm" class="contact-form js-form" action="https://formspree.io/f/xkodokov" method="POST" data-success="contactSuccess">
+        <input type="hidden" name="_subject" value="New contact message">
+        <input type="hidden" name="form" value="contact">
+        <div class="hp" aria-hidden="true">
+          <label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="field">
+          <label for="c-name">Name</label>
+          <input id="c-name" type="text" name="name" autocomplete="name" required aria-describedby="c-name-err">
+          <p class="field-err" id="c-name-err"></p>
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input id="c-email" type="email" name="email" autocomplete="email" required aria-describedby="c-email-err">
+          <p class="field-err" id="c-email-err"></p>
+        </div>
+        <div class="field">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" rows="5" required aria-describedby="c-msg-err"></textarea>
+          <p class="field-err" id="c-msg-err"></p>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-status mono" role="status" aria-live="polite"></p>
       </form>
+      <div class="form-success" id="contactSuccess" tabindex="-1" hidden>
+        <span class="check-ico"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+        <h3>Message sent</h3>
+        <p>Thanks for reaching out. I'll get back to you soon.</p>
+        <button type="button" class="btn btn-ghost js-reset">Send another message</button>
+      </div>
     </div>
     <div class="contact-side reveal" style="--delay:.1s">
-      <img src="assets/contact-480.webp" srcset="assets/contact-480.webp 480w, assets/contact-800.webp 800w" sizes="(max-width: 980px) 92vw, 480px" width="800" height="800" loading="lazy" decoding="async" alt="" class="contact-img">
+      <img src="assets/contact-480.webp" srcset="assets/contact-480.webp 480w, assets/contact-800.webp 800w" sizes="(max-width: 980px) 92vw, 480px" width="800" height="800" loading="lazy" decoding="async" alt="" aria-hidden="true" class="contact-img">
       <div class="social-list">
         <a href="https://github.com/nomikk08/" target="_blank" rel="noopener" class="social-link">
-          <span class="mono">GitHub</span><span class="arrow">↗</span>
+          <span class="mono">GitHub</span><span class="arrow" aria-hidden="true">↗</span>
         </a>
         <a href="https://www.linkedin.com/in/noman-aijaz/" target="_blank" rel="noopener" class="social-link">
-          <span class="mono">LinkedIn</span><span class="arrow">↗</span>
+          <span class="mono">LinkedIn</span><span class="arrow" aria-hidden="true">↗</span>
         </a>
         <a href="mailto:nomikk08@gmail.com" class="social-link">
-          <span class="mono">Email</span><span class="arrow">↗</span>
+          <span class="mono">Email</span><span class="arrow" aria-hidden="true">↗</span>
         </a>
         <a href="tel:+923052572700" class="social-link">
-          <span class="mono">+92 305 2572700</span><span class="arrow">↗</span>
+          <span class="mono">+92 305 2572700</span><span class="arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -507,8 +789,19 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <span>© 2026 Noman Aijaz</span>
-    <span class="footer-links"><a href="#work">Work</a><a href="#stack">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></span>
+    <div class="footer-brand">
+      <span class="logo">NA<span class="dot">.</span></span>
+      <span>© <span class="js-year">2026</span> Noman Aijaz</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#audit">Audit</a><a href="#services">Services</a><a href="#work">Work</a><a href="sample-audit.html">Sample report</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-social">
+      <!-- TODO email: set up hello@nomanaijaz.site before launch -->
+      <a href="mailto:hello@nomanaijaz.site" class="mono">hello@nomanaijaz.site</a>
+      <a href="https://github.com/nomikk08/" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/noman-aijaz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+    </div>
   </div>
 </footer>
 
