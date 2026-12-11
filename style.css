@@ -32,7 +32,7 @@ body{
 }
 .mono{font-family:'JetBrains Mono',monospace}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 ul{margin:0;padding:0;list-style:none}
 
