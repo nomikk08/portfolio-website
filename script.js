@@ -44,35 +44,6 @@ if (reduceMotion || !('IntersectionObserver' in window)){
   revealEls.forEach(el => revealObserver.observe(el));
 }
 
-// ============ Typewriter (decorative; static text with reduced motion) ============
-const twEl = document.getElementById('typewriter');
-if (twEl){
-  const roles = [
-    'checking SPF, DKIM & DMARC…',
-    'measuring Core Web Vitals…',
-    'crawling for broken links…',
-    'reviewing security headers…'
-  ];
-  if (reduceMotion){
-    twEl.textContent = roles[0];
-  } else {
-    let twRole = 0, twChar = 0, twDeleting = false;
-    const typeLoop = () => {
-      const current = roles[twRole];
-      if (!twDeleting){
-        twChar++;
-        if (twChar > current.length){ twDeleting = true; setTimeout(typeLoop, 1400); return; }
-      } else {
-        twChar--;
-        if (twChar < 0){ twDeleting = false; twRole = (twRole+1) % roles.length; twChar = 0; }
-      }
-      twEl.textContent = current.slice(0, twChar);
-      setTimeout(typeLoop, twDeleting ? 28 : 55);
-    };
-    typeLoop();
-  }
-}
-
 // ============ Count-up stats ============
 const counters = document.querySelectorAll('.num[data-count]');
 const finalCount = (el) => el.getAttribute('data-count') + (el.getAttribute('data-suffix') || '');

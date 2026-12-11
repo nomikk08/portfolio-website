@@ -5,7 +5,7 @@
 :root{
   --sev-critical:#ff6b81;
   --sev-important:#ffb547;
-  --sev-nice:#3fd8e0;
+  --sev-nice:#43d17f;
 }
 .report-actions{display:flex;gap:10px;align-items:center}
 .report{max-width:960px;padding-top:48px;padding-bottom:80px;position:relative}
@@ -98,7 +98,7 @@
 ========================================================== */
 @media print{
   @page{size:A4;margin:14mm 14mm 16mm}
-  :root{--surface:#fff;--border:#d9dce5;--text:#11131a;--muted:#4a5063;--sev-nice:#0e8a92;--sev-important:#b86e00;--sev-critical:#c8243e}
+  :root{--surface:#fff;--border:#d9dce5;--text:#11131a;--muted:#4a5063;--sev-nice:#17693c;--sev-important:#b86e00;--sev-critical:#c8243e}
   html,body{background:#fff !important;color:#11131a}
   body{font-size:10pt}
   /* A4 is narrower than the 820px breakpoint: restore the two-column layouts */
