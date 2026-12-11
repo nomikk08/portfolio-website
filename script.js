@@ -1,10 +1,14 @@
-// ============ Scroll progress bar ============
+// Loaded with `defer`: the DOM is parsed before this runs.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ============ Scroll progress bar + nav border ============
 const progress = document.getElementById('scrollProgress');
+const nav = document.getElementById('nav');
 function updateProgress(){
   const h = document.documentElement;
-  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-  progress.style.width = scrolled + '%';
-  document.getElementById('nav').classList.toggle('scrolled', h.scrollTop > 10);
+  const max = h.scrollHeight - h.clientHeight;
+  if (progress) progress.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+  if (nav) nav.classList.toggle('scrolled', h.scrollTop > 10);
 }
 document.addEventListener('scroll', updateProgress, {passive:true});
 updateProgress();
@@ -12,49 +16,72 @@ updateProgress();
 // ============ Mobile menu ============
 const hamburger = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobileMenu');
-hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+if (hamburger && mobileMenu){
+  const setMenu = (open) => {
+    mobileMenu.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  };
+  hamburger.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')){ setMenu(false); hamburger.focus(); }
+  });
+}
 
 // ============ Reveal on scroll ============
 const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting){
-      entry.target.classList.add('in');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, {threshold:0.15});
-revealEls.forEach(el => revealObserver.observe(el));
-
-// ============ Typewriter ============
-const roles = [
-  'Building Scalable Web Applications',
-  'Django + DRF · React + Next.js',
-  'Multi-Tenant SaaS Architecture',
-  'Web3 & AI-Integrated Platforms'
-];
-const twEl = document.getElementById('typewriter');
-let twRole = 0, twChar = 0, twDeleting = false;
-function typeLoop(){
-  const current = roles[twRole];
-  if (!twDeleting){
-    twChar++;
-    if (twChar > current.length){ twDeleting = true; setTimeout(typeLoop, 1400); return; }
-  } else {
-    twChar--;
-    if (twChar < 0){ twDeleting = false; twRole = (twRole+1) % roles.length; twChar = 0; }
-  }
-  twEl.textContent = current.slice(0, twChar);
-  setTimeout(typeLoop, twDeleting ? 28 : 55);
+if (reduceMotion || !('IntersectionObserver' in window)){
+  revealEls.forEach(el => el.classList.add('in'));
+} else {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => revealObserver.observe(el));
 }
-typeLoop();
+
+// ============ Typewriter (decorative; static text with reduced motion) ============
+const twEl = document.getElementById('typewriter');
+if (twEl){
+  const roles = [
+    'Building Scalable Web Applications',
+    'Django + DRF · React + Next.js',
+    'Multi-Tenant SaaS Architecture',
+    'Web3 & AI-Integrated Platforms'
+  ];
+  if (reduceMotion){
+    twEl.textContent = roles[0];
+  } else {
+    let twRole = 0, twChar = 0, twDeleting = false;
+    const typeLoop = () => {
+      const current = roles[twRole];
+      if (!twDeleting){
+        twChar++;
+        if (twChar > current.length){ twDeleting = true; setTimeout(typeLoop, 1400); return; }
+      } else {
+        twChar--;
+        if (twChar < 0){ twDeleting = false; twRole = (twRole+1) % roles.length; twChar = 0; }
+      }
+      twEl.textContent = current.slice(0, twChar);
+      setTimeout(typeLoop, twDeleting ? 28 : 55);
+    };
+    typeLoop();
+  }
+}
 
 // ============ Count-up stats ============
 const counters = document.querySelectorAll('.num[data-count]');
-const countObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting){
+const finalCount = (el) => el.getAttribute('data-count') + (el.getAttribute('data-suffix') || '');
+if (reduceMotion || !('IntersectionObserver' in window)){
+  counters.forEach(el => { el.textContent = finalCount(el); });
+} else {
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
       const el = entry.target;
       const target = parseInt(el.getAttribute('data-count'), 10);
       const suffix = el.getAttribute('data-suffix') || '';
@@ -66,43 +93,52 @@ const countObserver = new IntersectionObserver((entries) => {
         el.textContent = cur + suffix;
       }, 30);
       countObserver.unobserve(el);
-    }
-  });
-}, {threshold:0.5});
-counters.forEach(el => countObserver.observe(el));
+    });
+  }, {threshold:0.5});
+  counters.forEach(el => countObserver.observe(el));
+}
 
 // ============ Timeline fill on scroll ============
 const timeline = document.querySelector('.timeline');
 const timelineLine = document.getElementById('timelineLine');
-function updateTimelineFill(){
-  if (!timeline) return;
-  const rect = timeline.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const total = rect.height;
-  const visible = Math.min(Math.max(vh * 0.75 - rect.top, 0), total);
-  const pct = total > 0 ? (visible/total)*100 : 0;
-  timelineLine.style.setProperty('--fill', pct + '%');
+if (timeline && timelineLine){
+  if (reduceMotion){
+    timelineLine.style.setProperty('--fill', '100%');
+  } else {
+    const updateTimelineFill = () => {
+      const rect = timeline.getBoundingClientRect();
+      const total = rect.height;
+      const visible = Math.min(Math.max(window.innerHeight * 0.75 - rect.top, 0), total);
+      timelineLine.style.setProperty('--fill', (total > 0 ? visible/total*100 : 0) + '%');
+    };
+    document.addEventListener('scroll', updateTimelineFill, {passive:true});
+    updateTimelineFill();
+  }
 }
-document.addEventListener('scroll', updateTimelineFill, {passive:true});
-updateTimelineFill();
 
 // ============ Active nav link on scroll ============
-const sections = ['work','stack','services','about','contact'].map(id => document.getElementById(id)).filter(Boolean);
 const navLinks = document.querySelectorAll('[data-nav]');
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting){
-      navLinks.forEach(l => l.style.color = (l.getAttribute('href') === '#'+entry.target.id) ? 'var(--text)' : '');
-    }
-  });
-}, {threshold:0.4});
-sections.forEach(s => sectionObserver.observe(s));
+const navTargets = [...new Set([...navLinks].map(l => l.getAttribute('href')))]
+  .map(href => document.getElementById(href.slice(1))).filter(Boolean);
+if (navTargets.length && 'IntersectionObserver' in window){
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(l => {
+        const active = l.getAttribute('href') === '#' + entry.target.id;
+        l.classList.toggle('active', active);
+        if (active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      });
+    });
+  }, {threshold:0.3});
+  navTargets.forEach(s => sectionObserver.observe(s));
+}
 
 // ============ Contact form via Formspree ============
 const form = document.getElementById('contactForm');
 const statusEl = document.getElementById('formStatus');
 const submitBtn = document.getElementById('submitBtn');
-form.addEventListener('submit', async (e) => {
+if (form) form.addEventListener('submit', async (e) => {
   e.preventDefault();
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending...';
