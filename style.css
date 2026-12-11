@@ -444,7 +444,7 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
 @media (max-width:980px){
   .hero-grid,.about-grid,.contact-grid,.request-grid{grid-template-columns:1fr;gap:48px}
   .check-grid{grid-template-columns:repeat(2,1fr)}
-  .pkg-grid{grid-template-columns:1fr;max-width:560px}
+  .pkg-grid{grid-template-columns:1fr}
   .why-grid{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr}
   .step:not(:last-child)::after{top:auto;bottom:-25px;right:auto;left:44px;width:1px;height:26px}
