@@ -237,3 +237,6 @@ document.querySelectorAll('form.js-form').forEach(form => {
 
 // ============ Footer year ============
 document.querySelectorAll('.js-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+// ============ Report: save as PDF ============
+document.querySelectorAll('.js-print').forEach(b => b.addEventListener('click', () => window.print()));

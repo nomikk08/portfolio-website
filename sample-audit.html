@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Website Audit Report | Noman Aijaz</title>
+<meta name="description" content="A sample 1-page website audit for a fictional company: overall grade, scores in 7 areas, and findings ranked by severity with business impact, fixes and effort estimates.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="canonical" href="https://nomanaijaz.site/sample-audit.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Noman Aijaz">
+<meta property="og:title" content="Sample Website Audit Report | Noman Aijaz">
+<meta property="og:description" content="See exactly what you get from a free website audit: grade, category scores and plain-English findings with fixes.">
+<meta property="og:url" content="https://nomanaijaz.site/sample-audit.html">
+<meta property="og:image" content="https://nomanaijaz.site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I find what's broken on your website, and fix it. Noman Aijaz, nomanaijaz.site">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample Website Audit Report | Noman Aijaz">
+<meta name="twitter:description" content="See exactly what you get from a free website audit: grade, category scores and plain-English findings with fixes.">
+<meta name="twitter:image" content="https://nomanaijaz.site/og-image.png">
+<meta name="twitter:image:alt" content="I find what's broken on your website, and fix it. Noman Aijaz, nomanaijaz.site">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="report.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js" defer></script>
+</head>
+<body class="report-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="logo" aria-label="Noman Aijaz, home">NA<span class="dot">.</span><span class="logo-caret" aria-hidden="true">_</span></a>
+    <div class="report-actions">
+      <button type="button" class="btn btn-ghost btn-sm js-print">Save as PDF</button>
+      <a href="index.html#get-audit" class="btn btn-primary btn-sm">Get your free audit</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="report wrap">
+
+  <!-- ============ REPORT HEADER ============ -->
+  <!-- TEMPLATE: replace the company, URL, date and every finding below for each real report. -->
+  <p class="sample-banner mono" role="note"><strong>Sample report.</strong> Example Engineering LLC is a fictional company and every finding below is illustrative.</p>
+
+  <header class="report-head">
+    <span class="eyebrow mono">// website-audit-report</span>
+    <h1>Website audit: <span class="grad-text">Example Engineering LLC</span></h1>
+    <dl class="report-meta">
+      <div><dt>Website</dt><dd class="mono">example-engineering.com</dd></div>
+      <div><dt>Audit date</dt><dd>11 December 2026</dd></div>
+      <div><dt>Prepared by</dt><dd>Noman Aijaz, nomanaijaz.site</dd></div>
+      <div><dt>Method</dt><dd>Passive checks of public information only</dd></div>
+    </dl>
+  </header>
+
+  <!-- ============ SCORE SUMMARY ============ -->
+  <section class="score-summary" aria-labelledby="summary-title">
+    <h2 class="sr-only" id="summary-title">Score summary</h2>
+    <div class="grade-card">
+      <div class="grade" aria-hidden="true">D</div>
+      <p class="grade-label"><span class="sr-only">Overall grade D, </span><strong>46</strong> / 100 overall</p>
+      <ul class="sev-counts">
+        <li><span class="sev-dot sev-critical" aria-hidden="true"></span>3 critical</li>
+        <li><span class="sev-dot sev-important" aria-hidden="true"></span>5 important</li>
+        <li><span class="sev-dot sev-nice" aria-hidden="true"></span>4 nice-to-have</li>
+      </ul>
+    </div>
+    <div class="cat-scores">
+      <ul class="cat-list">
+        <li><span class="cat-name">Platform &amp; hosting</span><span class="bar" aria-hidden="true"><span style="--v:62%"></span></span><span class="cat-val">62</span></li>
+        <li><span class="cat-name">Domain &amp; DNS health</span><span class="bar" aria-hidden="true"><span style="--v:40%"></span></span><span class="cat-val">40</span></li>
+        <li><span class="cat-name">Email security</span><span class="bar bar-bad" aria-hidden="true"><span style="--v:15%"></span></span><span class="cat-val">15</span></li>
+        <li><span class="cat-name">Speed &amp; Core Web Vitals</span><span class="bar" aria-hidden="true"><span style="--v:45%"></span></span><span class="cat-val">45</span></li>
+        <li><span class="cat-name">SEO basics</span><span class="bar" aria-hidden="true"><span style="--v:55%"></span></span><span class="cat-val">55</span></li>
+        <li><span class="cat-name">UX &amp; content</span><span class="bar" aria-hidden="true"><span style="--v:70%"></span></span><span class="cat-val">70</span></li>
+        <li><span class="cat-name">Security headers &amp; HTTPS</span><span class="bar" aria-hidden="true"><span style="--v:35%"></span></span><span class="cat-val">35</span></li>
+      </ul>
+      <p class="score-note">Scores out of 100. 80+ is healthy, 50–79 needs attention, below 50 is costing you business.</p>
+    </div>
+  </section>
+
+  <section class="bottom-line" aria-labelledby="bottom-line-title">
+    <h2 id="bottom-line-title">The bottom line</h2>
+    <p>Scammers could send invoices to your clients that look like they came from your own email address. Your domain, and with it your website and email, expires in 23 days. Visitors on phones wait almost 7 seconds to see your homepage. All three are fixable in under a day of work.</p>
+  </section>
+
+  <!-- ============ FINDINGS ============ -->
+  <section class="findings" aria-labelledby="critical-title">
+    <h2 class="sev-heading" id="critical-title"><span class="sev-dot sev-critical" aria-hidden="true"></span>Critical <span class="sev-sub">fix this week</span></h2>
+
+    <article class="finding sev-critical">
+      <header><h3>Anyone can send email that appears to come from @example-engineering.com</h3><span class="cat-tag mono">Email security</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>Your domain has no DMARC record and a weak SPF record, so a scammer can send a fake invoice "from" your accounts address to your clients and nothing stops it. It also makes your genuine emails more likely to land in spam.</dd></div>
+        <div><dt>Fix</dt><dd>List only your real mail providers in SPF, turn on DKIM signing in your email provider, and publish a DMARC record in monitoring mode. After 2–4 weeks of clean reports, move DMARC to <span class="mono">quarantine</span>.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 1–2 hours, plus 2–4 weeks of monitoring</p>
+    </article>
+
+    <article class="finding sev-critical">
+      <header><h3>Domain expires on 3 January 2027, 23 days from now</h3><span class="cat-tag mono">Domain &amp; DNS</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>If the domain lapses, your website and every email address on it stop working the same day, and expired domains can be bought by someone else.</dd></div>
+        <div><dt>Fix</dt><dd>Log in to your registrar, confirm auto-renew is on and the payment card is current, and renew for several years. Make sure the account's contact email is one somebody actually reads.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 15 minutes</p>
+    </article>
+
+    <article class="finding sev-critical">
+      <header><h3>The site loads without HTTPS, including the contact form</h3><span class="cat-tag mono">Security &amp; HTTPS</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>Visiting http://example-engineering.com does not redirect to the secure version, so browsers show "Not secure" right next to your quote form and enquiries travel unencrypted. That costs trust and search ranking.</dd></div>
+        <div><dt>Fix</dt><dd>Turn on "force HTTPS" in your hosting panel (or add a permanent 301 redirect) and update internal links to https://.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 30 minutes</p>
+    </article>
+  </section>
+
+  <section class="findings" aria-labelledby="important-title">
+    <h2 class="sev-heading" id="important-title"><span class="sev-dot sev-important" aria-hidden="true"></span>Important <span class="sev-sub">fix this month</span></h2>
+
+    <article class="finding sev-important">
+      <header><h3>Mobile homepage takes 6.8 seconds to show its main content</h3><span class="cat-tag mono">Speed</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>Most of your visitors are on phones, and many leave before the page appears. Google also uses loading speed when ranking local results. The target is under 2.5 seconds.</dd></div>
+        <div><dt>Fix</dt><dd>The homepage weighs 9.4 MB, mostly a 4.2 MB banner photo. Resize and convert images to WebP, lazy-load images further down the page, and remove the unused slider plugin.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 2–3 hours</p>
+    </article>
+
+    <article class="finding sev-important">
+      <header><h3>WordPress and two plugins are years out of date</h3><span class="cat-tag mono">Platform &amp; hosting</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>The site publicly reports WordPress 5.8 (2021), and the versions of its contact-form and slider plugins have publicly known security holes. Outdated WordPress sites are the most common target of automated hacking.</dd></div>
+        <div><dt>Fix</dt><dd>Take a full backup, then update WordPress, the theme and all plugins, delete plugins you don't use, and switch on automatic security updates.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 2–4 hours, including testing</p>
+    </article>
+
+    <article class="finding sev-important">
+      <header><h3>Every page has the same title, and there's no sitemap</h3><span class="cat-tag mono">SEO basics</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>All 14 pages are titled "Home | Example Engineering" with no descriptions, so Google can't tell your services apart and shows random snippets of text in search results.</dd></div>
+        <div><dt>Fix</dt><dd>Give each page a unique title and description that names the service and area you cover, generate a sitemap.xml, and submit it in Google Search Console.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 2 hours</p>
+    </article>
+
+    <article class="finding sev-important">
+      <header><h3>No browser security headers are set</h3><span class="cat-tag mono">Security &amp; HTTPS</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>Headers such as HSTS, Content-Security-Policy and X-Frame-Options tell browsers to block common attacks, like your site being loaded invisibly inside a scam page. They cost nothing to add.</dd></div>
+        <div><dt>Fix</dt><dd>Add the headers at your host or CDN, starting with HSTS, X-Content-Type-Options, Referrer-Policy and frame protection, then a Content-Security-Policy once tested.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 1 hour</p>
+    </article>
+
+    <article class="finding sev-important">
+      <header><h3>Your phone number is an image and the contact page is 3 clicks deep</h3><span class="cat-tag mono">UX &amp; content</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>On a phone, customers can't tap your number to call or copy it, and there's no contact button in the header. Every extra step loses some of the people who were ready to get in touch.</dd></div>
+        <div><dt>Fix</dt><dd>Replace the image with a real tap-to-call link, and add a "Request a quote" button to the header on every page.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 1 hour</p>
+    </article>
+  </section>
+
+  <section class="findings" aria-labelledby="nice-title">
+    <h2 class="sev-heading" id="nice-title"><span class="sev-dot sev-nice" aria-hidden="true"></span>Nice-to-have <span class="sev-sub">when you have time</span></h2>
+
+    <article class="finding sev-nice">
+      <header><h3>6 broken links, including two brochure PDFs</h3><span class="cat-tag mono">UX &amp; content</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>Visitors who click "Download brochure" get an error page, which makes the business look neglected.</dd></div>
+        <div><dt>Fix</dt><dd>Re-upload the brochures, update the old LinkedIn link, and redirect the 3 removed pages to their closest replacements.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 1 hour</p>
+    </article>
+
+    <article class="finding sev-nice">
+      <header><h3>31 of 44 images have no text description, and footer text is hard to read</h3><span class="cat-tag mono">UX &amp; accessibility</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>Visitors using screen readers miss your project photos, and the light-grey footer text fails contrast guidelines. Image descriptions also help your photos appear in Google Images.</dd></div>
+        <div><dt>Fix</dt><dd>Add short descriptions (alt text) to meaningful images and darken the footer text colour.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 1–2 hours</p>
+    </article>
+
+    <article class="finding sev-nice">
+      <header><h3>No business details for search engines (structured data)</h3><span class="cat-tag mono">SEO basics</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>Structured data tells Google your address, opening hours and services directly, which helps you show up properly in local and map results.</dd></div>
+        <div><dt>Fix</dt><dd>Add LocalBusiness structured data matching your Google Business Profile.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 30 minutes</p>
+    </article>
+
+    <article class="finding sev-nice">
+      <header><h3>Outdated details: © 2019 footer and typos on the Services page</h3><span class="cat-tag mono">UX &amp; content</span></header>
+      <dl>
+        <div><dt>Why it matters</dt><dd>Small signs of neglect ("strucutral", a 2019 copyright, a projects page last updated in 2021) make visitors wonder whether you're still trading.</dd></div>
+        <div><dt>Fix</dt><dd>Correct the typos, make the copyright year update automatically, and add one or two recent projects.</dd></div>
+      </dl>
+      <p class="effort"><span>Effort</span> 30 minutes</p>
+    </article>
+  </section>
+
+  <!-- ============ NEXT STEPS ============ -->
+  <section class="next-steps" aria-labelledby="next-title">
+    <h2 id="next-title">Next steps</h2>
+    <ol>
+      <li><strong>Fix it yourself.</strong> Every finding above includes the fix; hand this report to whoever manages your site.</li>
+      <li><strong>Have me fix it.</strong> A Fix Pack covers all Critical and Important findings on your current platform, with a before-and-after report.</li>
+      <li><strong>Start fresh.</strong> If the platform itself is the problem, a rebuild gives you a fast, secure site you own.</li>
+    </ol>
+    <p class="next-cta screen-only">
+      <a href="index.html#get-audit" class="btn btn-primary">Get your own free audit</a>
+      <a href="index.html#packages" class="btn btn-ghost">See packages</a>
+    </p>
+    <p class="method-note">This audit used only publicly available information: the site's public pages, DNS and email records, domain registration data and HTTP response headers. No logins, load testing or intrusive scanning were performed.</p>
+  </section>
+
+  <footer class="report-foot">
+    <span>Noman Aijaz · Website Audit &amp; Fix</span>
+    <!-- TODO email: set up hello@nomanaijaz.site before launch -->
+    <span class="mono">nomanaijaz.site · hello@nomanaijaz.site</span>
+  </footer>
+</main>
+
+</body>
+</html>
