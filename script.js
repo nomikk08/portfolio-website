@@ -135,7 +135,7 @@ if (navTargets.length && 'IntersectionObserver' in window){
 }
 
 // ============ Forms (Formspree, submitted without a page reload) ============
-const FALLBACK_EMAIL = 'hello@nomanaijaz.site';
+const FALLBACK_EMAIL = 'nomikk08@gmail.com';
 
 // Small-business owners type "mybusiness.com"; type=url needs a scheme.
 function normaliseUrl(input){
